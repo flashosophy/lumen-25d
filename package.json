@@ -1,0 +1,22 @@
+{
+  "name": "lumen-25d",
+  "version": "1.0.0",
+  "description": "Interactive 2.5D multi-layer relighting, depth parallax, and 3D normal-mapped lantern studio in Three.js.",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.0",
+    "typescript": "^5.8.3",
+    "vite": "^8.1.4"
+  }
+}

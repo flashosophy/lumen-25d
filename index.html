@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Storybook Courtyard — 2.5D Interactive Relighting</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <div id="stage-shell">
+        <canvas id="scene-canvas"></canvas>
+        <div id="lantern-cursor" aria-hidden="true">
+          <div class="lantern-aura"></div>
+          <img src="./assets/cursor_lantern.webp" alt="" draggable="false" />
+        </div>
+        <div id="loading-overlay">
+          <div class="loader-ring"></div>
+          <div class="loader-text">Loading 2.5D lighting &amp; depth layers…</div>
+        </div>
+      </div>
+
+      <button id="toggle-hud-btn" class="hud-chip" title="Toggle Controls (H)" aria-label="Toggle Controls">
+        Controls
+      </button>
+
+      <aside id="control-dock" aria-label="Lighting and 2.5D Controls">
+        <header class="dock-header">
+          <div>
+            <h1>Storybook Courtyard</h1>
+            <p class="dock-sub">2.5D Depth Relief · Linear Relighting</p>
+          </div>
+          <button id="collapse-btn" class="icon-btn" title="Hide panel (H)">✕</button>
+        </header>
+
+        <section class="panel-section">
+          <div class="section-row">
+            <span class="section-label">Time of Day</span>
+            <span id="tod-readout" class="section-value">Golden Hour</span>
+          </div>
+          <div class="preset-grid" id="tod-presets">
+            <button class="preset-btn" data-tod="0.0">Morning</button>
+            <button class="preset-btn active" data-tod="0.28">Golden Hour</button>
+            <button class="preset-btn" data-tod="0.65">Twilight</button>
+            <button class="preset-btn" data-tod="1.0">Night</button>
+          </div>
+          <input id="tod-slider" class="range-slider tod-track" type="range" min="0" max="1" step="0.005" value="0.28" />
+        </section>
+
+        <section class="panel-section">
+          <span class="section-label">Interactive Lights</span>
+
+          <div class="light-card">
+            <div class="light-card-top">
+              <button id="btn-interior" class="light-toggle active" type="button">
+                <span class="bulb-dot"></span>
+                <span>Interior Windows</span>
+              </button>
+              <span id="interior-val" class="mini-val">100%</span>
+            </div>
+            <input id="slider-interior" class="range-slider warm-track" type="range" min="0" max="1.4" step="0.02" value="1.0" />
+          </div>
+
+          <div class="light-card">
+            <div class="light-card-top">
+              <button id="btn-lamps" class="light-toggle active" type="button">
+                <span class="bulb-dot"></span>
+                <span>Street &amp; Stair Lamps</span>
+              </button>
+              <span id="lamps-val" class="mini-val">100%</span>
+            </div>
+            <input id="slider-lamps" class="range-slider warm-track" type="range" min="0" max="1.4" step="0.02" value="1.0" />
+          </div>
+
+          <div class="chip-row">
+            <button id="btn-beams" class="chip-toggle active" type="button">Sun / Moon Beams</button>
+            <button id="btn-fireflies" class="chip-toggle active" type="button">Motes / Fireflies</button>
+            <button id="btn-cursor-light" class="chip-toggle" type="button">Cursor Lantern</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-row">
+            <span class="section-label">2.5D Mouse Parallax</span>
+            <span id="parallax-readout" class="section-value">Subtle</span>
+          </div>
+          <div class="seg-row" id="parallax-modes">
+            <button class="seg-btn" data-parallax="0">Off</button>
+            <button class="seg-btn active" data-parallax="1">Subtle</button>
+            <button class="seg-btn" data-parallax="1.65">Gentle</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <span class="section-label">Layer &amp; Map Inspector</span>
+          <div class="seg-row seg-wrap" id="view-modes">
+            <button class="seg-btn active" data-view="lit">Lit Scene</button>
+            <button class="seg-btn" data-view="layers3d">3D Layers</button>
+            <button class="seg-btn" data-view="depth">Depth Map</button>
+            <button class="seg-btn" data-view="normals">Normals</button>
+            <button class="seg-btn" data-view="deltas">Light Deltas</button>
+          </div>
+        </section>
+
+        <footer class="dock-footer">
+          Move pointer to shift 2.5D depth · Press <kbd>H</kbd> to hide UI
+        </footer>
+      </aside>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
